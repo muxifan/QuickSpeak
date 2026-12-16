@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>QuickSpeak</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Supabase -->
+  <script
+  defer
+  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+></script>
+
+  <script defer src="data.js?v=1.0"></script>
+  <script defer src="script.js?v=1.0"></script>
+</head>
+
+<body>
+
+  <!-- Decorative background -->
+  <div class="background-orb orb-one"></div>
+  <div class="background-orb orb-two"></div>
+
+
+  <!-- =====================================================
+       TOP NAVIGATION
+  ====================================================== -->
+
+  <header class="topbar">
+
+    <div class="brand">
+
+      <div class="brand-mark">
+        Q
+      </div>
+
+      <div>
+        <p class="eyebrow">
+          ENGLISH SPEAKING PRACTICE
+        </p>
+
+        <h1>
+          QuickSpeak
+        </h1>
+      </div>
+
+    </div>
+
+
+    <div class="user-area">
+
+      <span
+        id="user-email"
+        class="user-pill"
+      >
+        Not signed in
+      </span>
+
+      <button
+        id="sign-out-btn"
+        class="ghost-button"
+        hidden
+      >
+        Sign out
+      </button>
+
+    </div>
+
+  </header>
+
+
+
+  <main class="page-shell">
+
+
+    <!-- =====================================================
+         AUTH VIEW
+    ====================================================== -->
+
+    <section
+      id="auth-view"
+      class="auth-layout"
+    >
+
+      <div class="auth-intro">
+
+        <div class="hero-tag">
+          SPEAK WITH LESS HESITATION
+        </div>
+
+        <h2>
+          Build confidence
+          <span>one response at a time.</span>
+        </h2>
+
+        <p>
+          QuickSpeak gradually removes language support
+          so you can practise producing English more
+          independently.
+        </p>
+
+
+        <div class="mini-stage-list">
+
+          <div class="mini-stage">
+            <span>01</span>
+
+            <div>
+              <strong>Full Support</strong>
+              <p>Sentence starters + vocabulary</p>
+            </div>
+          </div>
+
+
+          <div class="mini-stage">
+            <span>02</span>
+
+            <div>
+              <strong>Reduced Support</strong>
+              <p>Vocabulary only</p>
+            </div>
+          </div>
+
+
+          <div class="mini-stage">
+            <span>03</span>
+
+            <div>
+              <strong>Independent</strong>
+              <p>Speak without language support</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <section class="glass-card auth-card">
+
+        <div class="auth-card-heading">
+
+          <p class="section-kicker">
+            YOUR PROGRESS
+          </p>
+
+          <h2>
+            Welcome to QuickSpeak
+          </h2>
+
+          <p class="muted">
+            Sign in to save your speaking progress
+            and continue your previous session.
+          </p>
+
+        </div>
+
+
+        <div class="auth-fields">
+
+          <label>
+            Email
+
+            <input
+              id="email-input"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+            />
+          </label>
+
+
+          <label>
+            Password
+
+            <input
+              id="password-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="At least 6 characters"
+            />
+          </label>
+
+        </div>
+
+
+        <button
+          id="sign-in-btn"
+          class="primary-button full-button"
+        >
+          Sign in
+        </button>
+
+
+        <button
+          id="sign-up-btn"
+          class="secondary-button full-button"
+        >
+          Create a new account
+        </button>
+
+
+        <p
+          id="auth-status"
+          class="status"
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </section>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         HOME VIEW
+    ====================================================== -->
+
+    <section
+      id="home-view"
+      hidden
+    >
+
+      <!-- Home hero -->
+      <section class="home-hero">
+
+        <div>
+
+          <p class="section-kicker">
+            TODAY'S PRACTICE
+          </p>
+
+          <h2>
+            Ready to speak?
+          </h2>
+
+          <p>
+            Choose a topic and work through three
+            stages of gradually reduced support.
+          </p>
+
+        </div>
+
+
+        <div class="progress-summary">
+
+          <span class="progress-number"
+                id="completed-count">
+            0
+          </span>
+
+          <span class="progress-label">
+            topics<br />
+            completed
+          </span>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- Resume -->
+      <section
+        id="resume-card"
+        class="resume-card"
+        hidden
+      >
+
+        <div class="resume-icon">
+          ▶
+        </div>
+
+
+        <div class="resume-content">
+
+          <p class="section-kicker">
+            CONTINUE PRACTICE
+          </p>
+
+          <h3 id="resume-topic-title">
+            Continue your last session
+          </h3>
+
+          <p id="resume-stage-text"></p>
+
+        </div>
+
+
+        <button
+          id="resume-btn"
+          class="primary-button"
+        >
+          Continue
+          <span>→</span>
+        </button>
+
+      </section>
+
+
+
+      <div class="topic-heading">
+
+        <div>
+
+          <p class="section-kicker">
+            EXPLORE TOPICS
+          </p>
+
+          <h2>
+            Choose a conversation
+          </h2>
+
+        </div>
+
+        <p>
+          Each topic contains three related speaking questions.
+        </p>
+
+      </div>
+
+
+      <!-- Generated by JavaScript -->
+      <div
+        id="topic-grid"
+        class="topic-grid"
+      ></div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         PRACTICE VIEW
+    ====================================================== -->
+
+    <section
+      id="practice-view"
+      hidden
+    >
+
+      <div class="practice-header">
+
+        <button
+          id="back-home-btn"
+          class="back-button"
+        >
+          ←
+          <span>Topics</span>
+        </button>
+
+
+        <div class="practice-title">
+
+          <p
+            id="topic-label"
+            class="section-kicker"
+          >
+            CURRENT TOPIC
+          </p>
+
+          <h2 id="topic-title">
+            School Life
+          </h2>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =================================================
+           STAGE PROGRESS
+      ================================================== -->
+
+      <div class="stage-track">
+
+        <div
+          class="stage-dot"
+          data-stage="0"
+        >
+
+          <div class="stage-number">
+            1
+          </div>
+
+          <div class="stage-text">
+
+            <strong>
+              Full Support
+            </strong>
+
+            <span>
+              Starters + words
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="stage-line"></div>
+
+
+        <div
+          class="stage-dot"
+          data-stage="1"
+        >
+
+          <div class="stage-number">
+            2
+          </div>
+
+          <div class="stage-text">
+
+            <strong>
+              Reduced
+            </strong>
+
+            <span>
+              Vocabulary only
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="stage-line"></div>
+
+
+        <div
+          class="stage-dot"
+          data-stage="2"
+        >
+
+          <div class="stage-number">
+            3
+          </div>
+
+          <div class="stage-text">
+
+            <strong>
+              Independent
+            </strong>
+
+            <span>
+              No support
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="practice-layout">
+
+
+        <!-- =================================================
+             QUESTION
+        ================================================== -->
+
+        <section class="question-card">
+
+          <div class="question-topline">
+
+            <p
+              id="stage-name"
+              class="stage-label"
+            >
+              FULL SUPPORT
+            </p>
+
+            <span class="practice-type">
+              Speaking
+            </span>
+
+          </div>
+
+
+          <h3 id="prompt-text">
+            Question appears here.
+          </h3>
+
+
+          <!-- Support -->
+          <div
+            id="support-area"
+            class="support-grid"
+          >
+
+
+            <div
+              id="starter-panel"
+              class="support-box starter-box"
+            >
+
+              <div class="support-heading">
+
+                <span class="support-icon">
+                  ✦
+                </span>
+
+                <h4>
+                  Sentence starters
+                </h4>
+
+              </div>
+
+
+              <ul id="starter-list"></ul>
+
+            </div>
+
+
+
+            <div
+              id="vocab-panel"
+              class="support-box vocab-box"
+            >
+
+              <div class="support-heading">
+
+                <span class="support-icon">
+                  Aa
+                </span>
+
+                <h4>
+                  Useful vocabulary
+                </h4>
+
+              </div>
+
+
+              <div
+                id="vocab-list"
+                class="chip-list"
+              ></div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SPEAKING CONTROL
+        ================================================== -->
+
+        <section class="speaking-card">
+
+
+          <!-- Preparation -->
+          <div id="countdown-panel">
+
+            <div class="control-heading">
+
+              <p class="section-kicker">
+                PREPARATION
+              </p>
+
+              <h3>
+                Think before you speak
+              </h3>
+
+              <p>
+                Use this time to organise your answer.
+              </p>
+
+            </div>
+
+
+            <div class="countdown-ring">
+
+              <div
+                id="countdown"
+                class="countdown"
+              >
+                5
+              </div>
+
+              <span>
+                SEC
+              </span>
+
+            </div>
+
+
+            <button
+              id="start-countdown-btn"
+              class="primary-button full-button"
+            >
+              Start preparation
+            </button>
+
+          </div>
+
+
+
+          <!-- Recording -->
+          <div
+  id="recording-panel"
+  hidden
+>
+
+  <!-- =========================
+       RECORDING HEADER
+  ========================== -->
+
+  <div class="control-heading">
+
+    <p class="section-kicker">
+      YOUR RESPONSE
+    </p>
+
+    <h3>
+      Speak naturally
+    </h3>
+
+    <p>
+      Speak for at least 20 seconds.
+    </p>
+
+    <p
+      id="attempt-label"
+      class="attempt-label"
+    >
+      Attempt 1
+    </p>
+
+  </div>
+
+
+  <!-- =========================
+       RECORDING TIMER
+  ========================== -->
+
+  <div class="recording-display">
+
+    <div class="mic-indicator">
+      ●
+    </div>
+
+    <div
+      id="recording-time"
+      class="recording-time"
+    >
+      00:00
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       RECORD / STOP
+  ========================== -->
+
+  <div class="record-buttons">
+
+    <button
+      id="record-btn"
+      class="record-button"
+    >
+      <span>●</span>
+      Start recording
+    </button>
+
+
+    <button
+      id="stop-btn"
+      class="stop-button"
+      disabled
+    >
+      Stop
+    </button>
+
+  </div>
+
+
+  <!-- =========================
+       PLAYBACK
+  ========================== -->
+
+  <audio
+    id="playback"
+    controls
+    hidden
+  ></audio>
+
+
+  <!-- =========================
+       FLUENCY ANALYSIS
+  ========================== -->
+
+  <section
+    id="analysis-panel"
+    class="analysis-panel"
+    hidden
+>
+
+  <div class="analysis-header">
+
+    <div>
+
+      <p class="section-kicker">
+        FLUENCY ANALYSIS
+      </p>
+
+      <h3>
+        Hesitation patterns
+      </h3>
+
+    </div>
+
+    <span class="analysis-tag">
+      AUDIO
+    </span>
+
+  </div>
+
+
+  <div class="analysis-grid">
+
+
+    <!-- Response Start -->
+
+    <div class="analysis-metric">
+
+      <span class="metric-label">
+        Response start
+      </span>
+
+      <strong
+        id="response-delay-value"
+        class="metric-value"
+      >
+        —
+      </strong>
+
+      <span class="metric-note">
+        Time before first speech
+      </span>
+
+    </div>
+
+
+    <!-- Long Pauses -->
+
+    <div class="analysis-metric">
+
+      <span class="metric-label">
+        Long pauses
+      </span>
+
+      <strong
+        id="long-pauses-value"
+        class="metric-value"
+      >
+        —
+      </strong>
+
+      <span class="metric-note">
+        Pauses longer than 1.5 s
+      </span>
+
+    </div>
+
+
+    <!-- Longest Pause -->
+
+    <div class="analysis-metric">
+
+      <span class="metric-label">
+        Longest pause
+      </span>
+
+      <strong
+        id="longest-pause-value"
+        class="metric-value"
+      >
+        —
+      </strong>
+
+      <span class="metric-note">
+        Longest detected hesitation
+      </span>
+
+    </div>
+
+
+    <!-- Pause Ratio -->
+
+    <div class="analysis-metric">
+
+      <span class="metric-label">
+        Pause ratio
+      </span>
+
+      <strong
+        id="pause-ratio-value"
+        class="metric-value"
+      >
+        —
+      </strong>
+
+      <span class="metric-note">
+        Time in pauses of at least 0.3 s
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <p class="analysis-note">
+    Pause detection is based on microphone audio level.
+    Very quiet speech or background noise may affect the results.
+  </p>
+
+
+  <!-- Retry Comparison -->
+
+  <section
+    id="comparison-panel"
+    class="comparison-panel"
+    hidden
+  >
+
+    <div class="comparison-heading">
+
+      <p class="section-kicker">
+        RETRY COMPARISON
+      </p>
+
+      <h4>
+        Attempt 1 → Attempt 2
+      </h4>
+
+    </div>
+
+
+    <div
+      id="comparison-table"
+      class="comparison-table"
+    ></div>
+
+  </section>
+
+
+  <!-- Actions -->
+
+  <div class="analysis-actions">
+
+    <button
+      id="retry-btn"
+      class="secondary-button"
+    >
+      Retry this question
+    </button>
+
+
+    <button
+      id="next-stage-btn"
+      class="next-button"
+      hidden
+    >
+      Continue to next stage
+      <span>→</span>
+    </button>
+
+  </div>
+
+</section>
+
+</div>
+
+
+          <p
+            id="practice-status"
+            class="status"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+        </section>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         COMPLETE VIEW
+    ====================================================== -->
+
+    <section
+      id="complete-view"
+      class="completion-panel"
+      hidden
+    >
+
+      <div class="completion-symbol">
+        ✓
+      </div>
+
+
+      <p class="section-kicker">
+        SESSION COMPLETE
+      </p>
+
+
+      <h2 id="complete-title">
+        Topic completed
+      </h2>
+
+
+      <p class="completion-description">
+        You moved from guided speaking to
+        an independent response.
+      </p>
+
+
+      <div class="completion-steps">
+
+        <span>
+          Full Support
+          <b>✓</b>
+        </span>
+
+        <span>
+          Reduced Support
+          <b>✓</b>
+        </span>
+
+        <span>
+          Independent
+          <b>✓</b>
+        </span>
+
+      </div>
+
+
+      <button
+        id="another-topic-btn"
+        class="primary-button"
+      >
+        Choose another topic
+        <span>→</span>
+      </button>
+
+
+      <p
+        id="save-status"
+        class="status"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </section>
+
+
+  </main>
+
+</body>
+</html>
